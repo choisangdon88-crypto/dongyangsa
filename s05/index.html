@@ -251,21 +251,22 @@ function openNote(key){
 function intro(){
   S.cur=-1; renderTop(); renderNotes();
   const stage=$("#stage"); stage.innerHTML="";
-  const mkIn=(id,ph,max,num)=>el("input",Object.assign({id,type:"text",maxlength:String(max),placeholder:ph,autocomplete:"off"},num?{inputmode:"numeric",pattern:"[0-9]*"}:{}));
-  const iCls=mkIn("cl","예) 3",2,true), iNum=mkIn("nu","예) 15",2,true), iNm=mkIn("nm","예) 김동양",20,false);
+  const mkIn=(id,ph,max,num)=>el("input",Object.assign({id,type:"text",maxlength:String(max),placeholder:ph,autocomplete:"off"},num?{inputmode:"numeric"}:{}));
+  const iCls=mkIn("cl","예) 3",4,true), iNum=mkIn("nu","예) 15",4,true), iNm=mkIn("nm","예) 김동양",20,false);
   const resume = S.name && Object.keys(S.res).length;
+  const err=el("p",{role:"alert",style:"margin:6px 0 0;color:#A3341F;font-weight:700;min-height:1.4em"});
   const startBtn=el("button",{class:"btn primary",type:"submit"}, resume?"이어서 하기":"탐험 시작");
-  const form=el("form",{onsubmit:e=>{ e.preventDefault();
-      const c=iCls.value.trim(), n=iNum.value.trim(), v=iNm.value.trim();
+  const form=el("form",{novalidate:"",onsubmit:e=>{ e.preventDefault();
+      const c=iCls.value.replace(/[^0-9]/g,""), n=iNum.value.replace(/[^0-9]/g,""), v=iNm.value.trim();
       const bad=[[iCls,/^\d{1,2}$/.test(c)],[iNum,/^\d{1,2}$/.test(n)],[iNm,v.length>0]].filter(x=>!x[1]).map(x=>x[0]);
       [iCls,iNum,iNm].forEach(i=>i.removeAttribute("aria-invalid"));
-      if(bad.length){ bad.forEach(i=>i.setAttribute("aria-invalid","true")); bad[0].focus(); return; }
+      err.textContent=""; if(bad.length){ bad.forEach(i=>i.setAttribute("aria-invalid","true")); err.textContent="반과 번호는 숫자만(예: 3 / 15), 이름은 꼭 입력해 주세요."; bad[0].focus(); return; }
       S.cls=String(+c); S.num=String(+n); S.name=v; save(); go(resume?firstUndone():0); }},
     el("div",{class:"fields3"},
       el("div",{class:"field"}, el("label",{for:"cl"},"반"), iCls),
       el("div",{class:"field"}, el("label",{for:"nu"},"번호"), iNum),
       el("div",{class:"field"}, el("label",{for:"nm"},"이름"), iNm)),
-    el("p",{class:"hint"},"반과 번호는 숫자로, 정확히 입력해야 선생님이 기록을 찾을 수 있어요."),
+    el("p",{class:"hint"},"반과 번호는 숫자로, 정확히 입력해야 선생님이 기록을 찾을 수 있어요."), err,
     el("div",{class:"row"}, startBtn, resume?el("button",{class:"btn ghost",type:"button",onclick:reset},"처음부터 다시"):null));
   iCls.value=S.cls||""; iNum.value=S.num||""; iNm.value=S.name||"";
   stage.append(el("div",{class:"card"},
