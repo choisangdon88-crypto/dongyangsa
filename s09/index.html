@@ -134,7 +134,10 @@ textarea:focus,select:focus,button:focus-visible{outline:3px solid #9DB6D6;outli
 .field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
 .field input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:48px;background:#fff}
 .fields3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin:14px 0 6px}
-.fields3 .field{margin:0}
+.fields3 .field{margin:0;min-width:0}
+.fields3 input{width:100%;min-width:0}
+.hero>div{min-width:0}
+@media(max-width:420px){.fields3{grid-template-columns:1fr 1fr}.fields3 .field:last-child{grid-column:1 / -1}}
 .field input[aria-invalid="true"]{border-color:var(--no);background:var(--no-soft)}
 .rules{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
 .rules li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
