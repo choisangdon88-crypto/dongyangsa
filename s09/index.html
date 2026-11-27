@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동양사 탐험 9회 · 의화단 ~ 5·4 운동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E7; --card:#FFFDF8; --ink:#1E2026; --muted:#5A5E68; --line:#DDD3C2;
+  --navy:#1F3A5F; --navy-2:#2C4F7C; --seal:#B23A2B; --seal-soft:#F6E1DC;
+  --ok:#1D6B3C; --ok-soft:#E1F1E6; --no:#A3341F; --no-soft:#F8E3DE; --gold:#9A6A12; --gold-soft:#F7ECD4;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:16px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Noto Serif KR',serif;line-height:1.3;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 20px 40px}
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:2px solid var(--navy)}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:42px;height:42px;border-radius:8px;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:'Noto Serif KR',serif;font-weight:700;font-size:20px;flex:none}
+.brand small{display:block;font-size:13px;color:var(--muted)}
+.brand h1{font-size:20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--muted);white-space:nowrap}
+.pill b{color:var(--ink)}
+.pill.score b{color:var(--seal)}
+/* progress timeline */
+.road{display:flex;gap:4px;margin:14px 0 6px;overflow-x:auto;padding-bottom:4px}
+.road button{flex:1 0 64px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 6px;font-size:12.5px;color:var(--muted);line-height:1.25;text-align:center}
+.road button .n{display:block;font-weight:700;font-size:11px;letter-spacing:.04em}
+.road button.cur{border-color:var(--navy);background:var(--navy);color:#fff}
+.road button.done{border-color:#9FC9AC;background:var(--ok-soft);color:var(--ok)}
+.road button.part{flex:0 0 auto;background:transparent;border:none;color:var(--seal);font-weight:700;font-size:12px;cursor:default;writing-mode:horizontal-tb;min-height:auto;padding:0 4px;align-self:center}
+/* layout */
+.main{display:flex;flex-wrap:wrap;gap:20px;margin-top:14px;align-items:flex-start}
+.stage{flex:999 1 560px;min-width:0}
+.notes{flex:1 1 340px;min-width:0;max-width:100%}
+@media(min-width:1000px){.notes{position:sticky;top:12px;max-width:420px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.era{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--seal);font-weight:700;letter-spacing:.03em}
+.era .yr{color:var(--muted);font-weight:500}
+.stage h2{font-size:26px;margin:4px 0 10px}
+.lead{color:var(--muted);margin:0 0 14px}
+/* gallery */
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:6px 0 16px}
+.gallery figure{margin:0;background:#EFE8DA;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.gallery img{width:100%;height:220px;object-fit:contain;background:#EFE8DA;display:block;cursor:zoom-in}
+.gallery.one img{height:300px}
+.gallery.exam img{height:auto;max-height:640px;background:#fff}
+.gallery figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:var(--card);border-top:1px solid var(--line)}
+/* keywords */
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;align-items:center}
+.kw span.lab{font-size:13px;color:var(--muted);margin-right:2px}
+.kw button{border:1px solid var(--navy-2);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.kw button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.kw button.read::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+/* activity */
+.act{border-top:1px dashed var(--line);padding-top:16px}
+.act-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.badge{background:var(--seal);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;letter-spacing:.04em}
+.act h3{font-size:19px}
+.q{font-size:17px;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;min-height:48px;font-size:16px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--navy-2)}
+.opt .k{width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);flex:none}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.opt:disabled{cursor:default}
+.blank-text{font-size:17px;line-height:2.3}
+.blank-text select,.match select{font:inherit;font-size:15px;padding:4px 8px;border:1.5px solid var(--navy-2);border-radius:8px;background:#fff;color:var(--navy);min-height:38px;margin:0 2px}
+select.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+select.wrong{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.match{display:grid;gap:8px}
+.match label{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.match label span{font-weight:500}
+.ox{display:grid;gap:8px}
+.ox-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+.ox-row .s{flex:1}
+.ox-row .btns{display:flex;gap:6px;flex:none}
+.ox-row .btns button{width:46px;height:42px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:17px;color:var(--muted)}
+.ox-row .btns button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.ox-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.ox-row.wrong{border-color:var(--no);background:var(--no-soft)}
+.order-pool,.order-done{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.order-done{border:1.5px dashed var(--line);border-radius:10px;padding:8px;margin-bottom:10px;background:#fff;flex-direction:column}
+.order-done:empty::before{content:"아래 카드를 일어난 순서대로 눌러 보세요";color:var(--muted);font-size:14px;padding:6px}
+.chip{border:1.5px solid var(--navy-2);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;font-size:15px;text-align:left}
+.order-done .chip{border-color:var(--navy);display:flex;gap:10px;align-items:center;width:100%}
+.order-done .chip .no{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.order-done .chip.right{border-color:var(--ok);background:var(--ok-soft)}
+.order-done .chip.right .no{background:var(--ok)}
+.order-done .chip.wrong{border-color:var(--no);background:var(--no-soft)}
+.order-done .chip.wrong .no{background:var(--no)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;resize:vertical}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid #9DB6D6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:none;border-radius:10px;padding:10px 18px;min-height:46px;font-weight:700;font-size:16px}
+.btn.primary{background:var(--seal);color:#fff}
+.btn.primary:disabled{background:#C9B8B2;cursor:default}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--muted)}
+.btn.next{background:var(--navy);color:#fff}
+.feedback{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:15.5px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-soft);color:#174F2E;border:1px solid #9FC9AC}
+.feedback.no{background:var(--no-soft);color:#7E2716;border:1px solid #E6B1A6}
+.feedback.info{background:var(--gold-soft);color:#5C3F08;border:1px solid #E6CF9F}
+.hint{font-size:14px;color:var(--muted)}
+/* notes panel */
+.notes .card{padding:0;overflow:hidden}
+.notes-head{background:var(--navy);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.notes-head h3{font-size:17px}
+.notes-head small{font-size:12.5px;color:#D6E0EE}
+.notes-body{padding:16px 18px;max-height:none}
+.notes-body h4{font-family:'Noto Serif KR',serif;font-size:19px;margin:0 0 8px;color:var(--navy)}
+.notes-body p{margin:0 0 10px}
+.notes-body ul{margin:0 0 10px;padding-left:20px}
+.notes-body li{margin-bottom:4px}
+.notes-body .key{background:var(--gold-soft);padding:0 3px;border-radius:3px;font-weight:700}
+.notes-body .tip{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--muted)}
+.notes-empty{color:var(--muted);text-align:center;padding:30px 10px}
+.notes-empty svg{display:block;margin:0 auto 10px}
+.notes-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
+.notes-list button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;color:var(--navy);min-height:36px}
+.notes-list button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* intro / end */
+.hero{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.hero img{width:100%;max-height:360px;object-fit:contain;border-radius:10px;background:#EFE8DA}
+.hero h2{font-size:30px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.field input{font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:48px;background:#fff}
+.fields3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin:14px 0 6px}
+.fields3 .field{margin:0}
+.field input[aria-invalid="true"]{border-color:var(--no);background:var(--no-soft)}
+.rules{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.rules li .d{width:24px;height:24px;border-radius:50%;background:var(--seal-soft);color:var(--seal);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;margin-top:2px}
+.result-table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.result-table th,.result-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.result-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-family:'Noto Serif KR',serif;font-size:44px;color:var(--seal);font-weight:700;line-height:1.1}
+.medal{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);border:1px solid #E6CF9F;color:var(--gold);border-radius:999px;padding:6px 14px;font-weight:700}
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(20,22,28,.86);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.lightbox.show{display:flex}
+.lightbox figure{margin:0;max-width:min(1100px,96vw);text-align:center}
+.lightbox img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff}
+.lightbox figcaption{color:#fff;margin-top:8px}
+.lightbox button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:none;background:#fff;color:var(--ink);font-size:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.foot{margin-top:24px;font-size:13px;color:var(--muted);text-align:right}
+@media(max-width:640px){.stage h2{font-size:22px}.card{padding:16px}.gallery img{height:180px}.gallery.one img{height:240px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">史</div>
+      <div><small>세계사(동양사) 내신 대비반 · 9회차</small><h1>동양사 탐험 — 의화단 운동 ~ 5·4 운동</h1></div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <span class="pill">탐험가 <b id="who">-</b></span>
+      <span class="pill score">점수 <b id="score">0</b></span>
+      <span class="pill">진행 <b id="prog">0</b> / <span id="total">0</span></span>
+    </div>
+  </header>
+  <nav class="road" id="road" aria-label="단계 이동"></nav>
+  <div class="main">
+    <section class="stage" id="stage" aria-live="polite"></section>
+    <aside class="notes" aria-label="수업 설명">
+      <div class="card">
+        <div class="notes-head"><div><h3>수업 노트</h3><small>키워드를 누르면 설명이 여기에 나와요</small></div>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>
+        </div>
+        <div class="notes-body" id="notes"></div>
+        <div class="notes-list" id="noteList"></div>
+      </div>
+    </aside>
+  </div>
+  <p class="foot">made by dony · 수업 자료 209–244쪽 기반</p>
+</div>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="그림 크게 보기">
+  <button type="button" id="lbClose" aria-label="닫기">×</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+<script src="../config.js"></script>
+<script>
+/* ======================== 데이터 ======================== */
+const META = {"n": 9, "heroTitle": "황제가 사라진 중국, 새로운 길을 찾다", "heroImg": "may4.jpg", "heroAlt": "5·4 운동", "next": "다음 시간은 마지막! 명~근대 문제 풀이와 연표 4쪽 버전으로 전체를 총정리해요."};
+const STAGES = [{"id": "a1", "part": 1, "short": "반기독교", "era": "반기독교 운동(교안)", "yr": "1860년대 ~", "title": "교회를 향한 분노", "lead": "아편 전쟁 뒤 크리스트교가 자유롭게 퍼지면서 지방에서 갈등이 커졌어요.", "imgs": [["partition.jpg", "열강의 중국 분할 풍자화"]], "notes": {"크리스트교의 확대": "<p>1차 아편 전쟁 뒤 포교의 자유, 2차 아편 전쟁 뒤 내륙 포교와 <b>토지 조매권</b>을 얻으며 교세가 급속히 커졌어요. 선교사가 자선 사업·학교로 신사의 역할을 잠식하고, 교민과 비교민의 분쟁도 늘었어요.</p>", "운동의 변화": "<ul><li>초기: <b>관리·신사</b>가 주도</li><li>청프 전쟁(1884) 후: 청이 탄압 → 민중의 <b>비밀 결사</b>가 주도</li><li>청일 전쟁 후: 반청 색채가 약해지고 <span class=\"key\">'순청멸양'</span>(청을 따르고 서양을 멸하자) 등장</li></ul><p>열강은 교안 처리를 구실로 영토를 요구했어요(독일의 교주만 점령).</p>"}, "act": {"type": "mc", "q": "청일 전쟁 이후 반기독교 운동에 나타난 변화로 옳은 것은?", "opts": ["신사층이 운동을 주도하기 시작하였다", "반청 색채가 약해지고 청을 따르며 서양을 몰아내자는 구호가 등장하였다", "크리스트교 포교가 전면 금지되었다", "열강이 교회를 모두 철수시켰다"], "ans": 1, "exp": "민족적 위기가 커지며 '순청멸양'이 등장했고, 의화단의 '부청멸양'으로 이어져요."}}, {"id": "a2", "part": 1, "short": "의화단", "era": "의화단 운동", "yr": "1899 ~ 1901", "title": "부청멸양", "lead": "철도와 외국 물자에 일자리를 잃고, 흉년까지 겹친 산둥의 민중이 일어났어요.", "imgs": [["boxer.jpg", "의화단의 반크리스트교·반제국주의 운동"], ["allied.jpg", "자금성에 입성하는 8개국 연합군"]], "notes": {"배경": "<p>산둥 지역은 열강의 철도 부설로 운송 노동자가 실업자가 되고, 외국 물자에 농민·수공업자가 타격을 입었어요. 흉년까지 겹쳐 자위 조직 <b>의화권</b>이 반기독교 운동을 벌였어요.</p>", "의화단 운동": "<p>1899년 베이징까지 퍼진 이 운동은 <span class=\"key\">'부청멸양'</span>(청을 돕고 서양을 멸한다)을 내걸고 외국인과 교회를 공격했어요. 청 정부의 지원 아래 베이징의 외국 공관까지 습격했어요.</p>", "8개국 연합군": "<p>1900년 일본을 포함한 <span class=\"key\">8개국 연합군</span>이 베이징으로 진격했어요. 서태후는 선전 포고를 했다가 곧 철회했지만, 연합군은 톈진과 베이징을 점령했어요.</p>"}, "act": {"type": "blank", "text": "[0] 지역에서 시작된 의화단 운동은 [1]을 구호로 내걸었다. 이에 일본을 포함한 [2]이 베이징을 점령하였다.", "blanks": [["산둥", "광서", "사천"], ["부청멸양", "멸청흥한", "중체서용"], ["8개국 연합군", "영·프 연합군", "국민 혁명군"]], "ans": [0, 0, 0], "exp": "산둥 · 부청멸양 · 8개국 연합군."}}, {"id": "a3", "part": 1, "short": "신축조약", "era": "신축조약", "yr": "1901", "title": "가장 무거운 배상금", "lead": "의화단 운동의 대가는 혹독했어요.", "imgs": [["allied.jpg", "8개국 연합군"]], "notes": {"신축조약(베이징 의정서)": "<ul><li>배상금 <span class=\"key\">4억 5천만 냥</span>, 관세·염세를 담보로</li><li>베이징 <b>공사관 구역</b> 설정, 베이징~상하이 철도 연변에 <b>외국 군대 주둔</b></li><li>배외적 단체 조직·가입 금지</li><li>총리아문 대신 <b>외교부</b> 설치</li></ul>"}, "act": {"type": "ox", "rows": [["신축조약으로 외국 군대가 베이징 주변에 주둔하게 되었다.", true], ["신축조약으로 홍콩이 영국에 할양되었다.", false], ["신축조약으로 막대한 배상금을 물게 되었다.", true]], "exp": "홍콩 할양은 난징 조약이에요."}}, {"id": "a4", "part": 1, "short": "광서신정", "era": "광서신정", "yr": "1901 ~ 1911", "title": "너무 늦은 개혁", "lead": "나라가 무너질 위기에 서태후가 직접 개혁에 나섰어요. 무술개혁을 짓밟았던 그녀가요.", "imgs": [["puyi.jpg", "청 말의 황실 (수업 자료)"]], "notes": {"신정의 내용": "<ul><li>신식 군대(<b>신군</b>) 창설</li><li>신식 학교 설립, 산업 진흥</li><li><span class=\"key\">1905년 과거제 폐지</span> → 일본 유학생 급증</li></ul><p>무술개혁과 거의 같았지만, 핵심인 <b>입헌제</b>가 빠져 있었어요.</p>", "입헌 운동": "<p>1904년 러일 전쟁에서 입헌국 일본이 이기자 입헌 운동이 활발해졌어요. 청은 헌법 대강을 발표하고 국회 개설을 약속했지만 계속 미루고 청원 단체를 탄압했어요. 결국 급진적 입헌파 신사들도 <span class=\"key\">혁명</span> 쪽으로 기울었어요.</p>"}, "act": {"type": "mc", "q": "광서신정에 대한 설명으로 옳은 것은?", "opts": ["캉유웨이가 주도하였다", "과거제를 폐지하고 신식 학교를 세웠다", "중체서용을 내세워 군수 공장만 세웠다", "태평천국 진압 과정에서 시작되었다"], "ans": 1, "exp": "광서신정은 1901년부터 청 조정이 추진했고, 1905년 과거제를 폐지했어요."}}, {"id": "a5", "part": 1, "short": "철도 국유화", "era": "철도 국유화 반대 운동", "yr": "1911", "title": "사천의 불길", "lead": "신사와 상인들이 열강에게서 되찾은 철도. 그런데 청이 이것을 다시 빼앗으려 했어요.", "imgs": [["railway.jpg", "철도"], ["puyi.jpg", "선통제(부의)"]], "notes": {"이권 회수 운동": "<p>입헌파 신사와 상공업자들은 열강에게 빼앗긴 <b>철도 부설권·광산 채굴권</b>을 되찾는 운동을 벌였어요.</p>", "황족 내각과 철도 국유화": "<p>1908년 광서제와 서태후가 잇따라 죽고 세 살 <b>선통제(부의)</b>가 즉위했어요. 섭정 순친왕은 1911년 대부분 황족으로 채운 <b>황족 내각</b>을 발표하고, 외국 차관으로 철도를 짓겠다며 <span class=\"key\">철도 국유화</span>를 명령했어요.</p>", "사천 봉기": "<p>모금액이 가장 컸던 <b>사천</b>에서 반대 운동이 거세졌고, 진압 과정에서 유혈 사태가 벌어졌어요. 청은 진압을 위해 호북의 군대를 보냈는데, 바로 그 호북 <b>무창</b>에서 봉기가 일어났어요.</p>"}, "act": {"type": "order", "q": "원인에서 결과 순서로 눌러 보세요.", "items": ["신사·상인들이 철도 부설권을 되찾는 운동을 벌였다", "청이 황족 내각을 세우고 철도 국유화를 명령하였다", "사천에서 철도 국유화 반대 운동이 일어났다", "무창에서 신군이 봉기하였다"], "exp": "이권 회수 → 철도 국유화 → 사천 반대 운동 → 무창 봉기(신해혁명)."}}, {"id": "a6", "part": 1, "short": "혁명파", "era": "혁명 운동", "yr": "1894 ~ 1905", "title": "쑨원과 삼민주의", "lead": "입헌파가 청을 고쳐 쓰자고 할 때, 청을 아예 무너뜨리자는 사람들이 있었어요.", "imgs": [["sunyatsen.jpg", "쑨원 (교과서)"]], "notes": {"흥중회": "<p>청일 전쟁 패배를 보고 청에 실망한 <span class=\"key\">쑨원</span>은 1894년 <b>흥중회</b>를 만들어 청조 타도와 공화국 건설을 외쳤어요. 광저우 거병이 실패해 해외로 망명했어요.</p>", "중국동맹회": "<p>1903년 러시아의 만주 점령에 맞선 일본 유학생들이 혁명 단체(화흥회·광복회)를 만들었어요. 쑨원은 <span class=\"key\">1905년 도쿄</span>에서 이들을 모아 <b>중국동맹회</b>를 조직했어요.</p>", "삼민주의": "<ul><li><b>민족</b>: 만주족 타도, 한족 국가 수립</li><li><b>민권</b>: 황제 전제를 무너뜨리고 민주 국가 수립</li><li><b>민생</b>: 땅값 상승분을 국가가 거두어 빈부 격차 해소</li></ul>"}, "act": {"type": "match", "q": "삼민주의를 연결해 보세요.", "pairs": [["민족", "만주족을 타도하고 한족 국가 수립"], ["민권", "황제 전제를 타도하고 민주 국가 수립"], ["민생", "땅값 문제를 해결해 빈부 격차 해소"]], "exp": "중국동맹회의 강령: 청조 타도, 중화 회복, 민국 건립, 지권 평균."}}, {"id": "a7", "part": 1, "short": "신해혁명", "era": "신해혁명", "yr": "1911 ~ 1912", "title": "2천 년 황제 지배의 끝", "lead": "1911년 10월 10일, 무창의 신식 군대가 총을 들었어요.", "imgs": [["flags.jpg", "신해혁명 당시의 깃발 (수업 자료)"], ["yuan.jpg", "위안스카이"]], "notes": {"무창 봉기": "<p><span class=\"key\">1911년 10월 10일</span> 호북성 무창의 <b>신군</b>이 봉기했어요. 혁명은 전국으로 퍼져 24성 중 14성이 청에서 떨어져 나갔어요.</p>", "중화민국 임시 정부": "<p>혁명 세력은 난징을 점령하고 쑨원을 <b>임시 대총통</b>으로 뽑아 <span class=\"key\">1912년 1월 1일</span> 중화민국 임시 정부를 세웠어요.</p>", "위안스카이와 청의 멸망": "<p>청은 북양군을 가진 <b>위안스카이</b>에게 진압을 맡겼지만, 그는 혁명파와 비밀 교섭을 했어요. 쑨원은 황제 퇴위·공화제·난징 수도를 조건으로 대총통 자리를 양보했고, 위안스카이는 <span class=\"key\">1912년 2월 선통제를 퇴위</span>시켰어요. 진시황 이래 2천여 년의 <b>황제 지배 체제가 끝났어요</b>.</p>"}, "act": {"type": "order", "q": "일어난 순서대로 눌러 보세요.", "items": ["쑨원이 흥중회를 조직하였다", "중국동맹회가 결성되었다", "무창에서 봉기가 일어났다", "중화민국 임시 정부가 수립되었다", "선통제가 퇴위하였다"], "exp": "1894 → 1905 → 1911.10 → 1912.1 → 1912.2."}}, {"id": "b1", "part": 2, "short": "위안스카이", "era": "중화민국", "yr": "1912 ~ 1916", "title": "공화국의 대총통, 황제를 꿈꾸다", "lead": "황제는 사라졌지만, 권력을 쥔 위안스카이는 의회와 부딪쳤어요.", "imgs": [["yuan.jpg", "위안스카이"]], "notes": {"국민당과의 대립": "<p>1912년 총선에서 혁명파의 <b>국민당</b>이 승리하자 위안스카이는 국민당 지도자 <b>쑹자오런(송교인)</b>을 암살했어요. 이에 맞선 <b>제2 혁명</b>도 진압하고, 국민당 의원을 국회에서 쫓아내 <span class=\"key\">독재 체제</span>를 세웠어요.</p>", "열강의 차관": "<p>1913년 영·미·독·프 4국 은행단이 염세를 담보로 차관을 주었고, 이 돈은 독재 유지 자금이 되었어요.</p>", "황제 즉위 시도": "<p>위안스카이는 1915년 말 공화국을 폐지하고 연호를 <b>홍헌</b>으로 바꿔 황제가 되었어요. 국내외의 강한 반발과 운남의 <b>호국 전쟁</b>으로 취소했고, 곧 병으로 죽었어요.</p>"}, "act": {"type": "mc", "q": "위안스카이에 대한 설명으로 옳지 <b>않은</b> 것은?", "opts": ["선통제를 퇴위시켰다", "국민당 지도자를 암살하고 독재를 강화하였다", "스스로 황제가 되려 하였다", "삼민주의를 내세워 중국동맹회를 조직하였다"], "ans": 3, "exp": "중국동맹회와 삼민주의는 쑨원이에요."}}, {"id": "b2", "part": 2, "short": "21개조", "era": "21개조 요구", "yr": "1915", "title": "굴욕의 21개조", "lead": "제1차 세계 대전 중 일본은 중국에 무리한 요구를 내밀었어요.", "imgs": [["yuan.jpg", "위안스카이"]], "notes": {"21개조 요구": "<p>1차 대전에 연합국으로 참전한 일본은 독일의 교주만을 점령하고 <span class=\"key\">1915년</span> 위안스카이 정부에 21개조를 강요했어요.</p><ul><li>산둥의 옛 <b>독일 이권</b>을 일본이 가짐</li><li>남만주·내몽골에서 일본의 우월권</li><li>한야핑 공사 중일 합병</li><li>일본인 정치·재정·군사 고문 등</li></ul>", "중국의 반응": "<p>국민은 일본 상품 불매 운동을 벌였지만, 황제가 되려던 위안스카이는 일본의 인정을 바라고 <b>요구를 받아들였어요</b>. 국민의 분노는 <span class=\"key\">5·4 운동</span>의 도화선이 되었어요.</p>"}, "act": {"type": "ox", "rows": [["21개조 요구는 일본이 중국에 강요한 것이다.", true], ["21개조 요구에는 산둥의 옛 독일 이권을 일본에 넘기는 내용이 있었다.", true], ["위안스카이 정부는 21개조 요구를 끝까지 거부하였다.", false]], "exp": "위안스카이 정부는 굴복했어요."}}, {"id": "b3", "part": 2, "short": "군벌 시대", "era": "군벌 시대", "yr": "1916 ~ 1928", "title": "총을 가진 자들의 시대", "lead": "위안스카이가 죽자 그의 부하들이 각지에서 할거했어요.", "imgs": [["warlords.jpg", "군벌 시대의 중국"]], "notes": {"군벌 시대": "<p>위안스카이 아래의 군벌들이 각지에 할거하며 <span class=\"key\">군벌 시대</span>가 열렸어요. 특히 <b>북양 군벌</b>이 중앙 정부를 장악해 <b>북양 정부</b>라 불렀어요.</p>", "군벌의 횡포": "<p>백성에게 각종 세금을 강요하고, 제국주의 세력·매판 자본가와 손잡아 중국을 상품 시장과 원료 공급지로 만들었어요. 1928년 장제스의 북벌 완수까지 혼란이 이어졌어요.</p>"}, "act": {"type": "mc", "q": "위안스카이 사후 중앙 정부를 장악한 세력은?", "opts": ["태평군", "북양 군벌", "의화단", "상군"], "ans": 1, "exp": "북양 군벌이 장악한 정부를 북양 정부라 해요."}}, {"id": "b4", "part": 2, "short": "신문화 운동", "era": "신문화 운동", "yr": "1915 ~", "title": "유교를 타도하라", "lead": "정치는 공화국이 되었는데, 사람들의 생각은 여전히 봉건적이었어요.", "imgs": [["chen.jpg", "천두슈"], ["xinqingnian.jpg", "『신청년』"]], "notes": {"캉유웨이 vs 천두슈": "<p>캉유웨이는 공자교(유교)를 국교로 삼자고 주장했어요. 이에 맞서 <span class=\"key\">천두슈</span>는 사회에 남은 봉건 사상의 뿌리가 바로 <b>유교</b>라며, 유교를 타도하는 사상 혁명을 외쳤어요.</p>", "『신청년』": "<p>천두슈는 <span class=\"key\">1915년</span> 『청년잡지』(뒤에 <b>『신청년』</b>)를 창간했어요. 과거제 폐지 뒤 신식 교육을 받은 청년들이 열광했어요.</p>", "북경 대학": "<p>북경대 총장 <b>차이위안페이</b>가 신문화 운동 인물들을 교수로 초빙해 북경대가 <b>신문화 운동의 요람</b>, 나아가 5·4 운동의 진원지가 되었어요.</p>"}, "act": {"type": "blank", "text": "[0]는 1915년 [1]을 창간하여 봉건 사상의 뿌리인 [2]를 비판하였다.", "blanks": [["천두슈", "캉유웨이", "위안스카이"], ["『신청년』", "『해국도지』", "『공자개제고』"], ["유교", "도교", "크리스트교"]], "ans": [0, 0, 0], "exp": "천두슈 · 『신청년』 · 유교."}}, {"id": "b5", "part": 2, "short": "5·4 배경", "era": "5·4 운동의 배경", "yr": "1917 ~ 1919", "title": "파리에서 날아온 실망", "lead": "전쟁에서 이긴 편이었던 중국. 그런데 강화 회의의 결과는 충격적이었어요.", "imgs": [["may4.jpg", "5·4 운동"]], "notes": {"새로운 사상과 계층": "<ul><li>1917 <b>러시아 혁명</b>, 이권 반환을 약속한 카라한 선언 → 사회주의 수용</li><li>1차 대전 중 <b>민족 자본</b>의 공업화, <b>노동자</b> 계급 성장</li></ul>", "민족 자결주의와 배신": "<p>윌슨의 14개조 중 <span class=\"key\">민족 자결주의</span>가 약소국에 희망을 주었어요. 전승국 중국은 <b>파리 강화 회의</b>에서 산둥의 옛 독일 이권 반환을 요구했지만, 영·프는 이미 일본에 넘기기로 밀약했고 군벌 정부도 동의했어요. 요구는 거부되었어요.</p>"}, "act": {"type": "mc", "q": "5·4 운동의 직접적 계기가 된 사건은?", "opts": ["무창 봉기", "파리 강화 회의에서 산둥 이권 반환 요구가 거부됨", "의화단의 공사관 습격", "청일 전쟁의 패배"], "ans": 1, "exp": "산둥 이권이 일본에 넘어가자 학생들이 거리로 나섰어요."}}, {"id": "b6", "part": 2, "short": "5·4 운동", "era": "5·4 운동", "yr": "1919", "title": "학생에서 민중으로", "lead": "1919년 5월 4일, 천안문 광장에 학생들이 모였어요.", "imgs": [["may4.jpg", "5·4 운동"]], "notes": {"전개": "<p>러시아 혁명과 한국의 <b>3·1 운동</b>에 자극받은 베이징 학생들이 <span class=\"key\">1919년 5월 4일</span> 천안문에서 시위했어요. 요구: 21개조 파기, 산둥 권익 반환, 친일 관료 파면.</p><p>6월 3일 대대적 탄압 이후 전국으로 퍼졌고, 상하이에서는 학생·노동자·상인이 함께 동맹 휴학·파업·철시를 벌였어요(<b>3파 투쟁</b>). 결국 정부는 친일 관료를 파면하고 <b>베르사유 조약 조인을 거부</b>했어요.</p>", "의의": "<ul><li>노동자 등 <b>민중의 정치 운동</b>으로 확대</li><li>중국 혁명의 목표가 <span class=\"key\">반제국주의·반봉건주의</span>로 명확해짐</li><li>5·4 운동을 기점으로 이전을 구민주주의 혁명, 이후를 <b>신민주주의 혁명</b>으로 구분</li></ul>"}, "act": {"type": "ox", "rows": [["5·4 운동은 21개조 파기와 산둥 권익 반환을 요구하였다.", true], ["5·4 운동은 학생에서 노동자·상인으로 확대되었다.", true], ["5·4 운동의 결과 중국은 베르사유 조약에 조인하였다.", false], ["5·4 운동으로 반제국주의·반봉건주의 목표가 뚜렷해졌다.", true]], "exp": "중국은 베르사유 조약 조인을 거부했어요."}}, {"id": "b7", "part": 2, "short": "생각 쓰기", "era": "생각 쓰기", "yr": "보너스", "title": "미완의 혁명", "lead": "오늘 배운 흐름을 정리하며 생각을 써 보세요.", "imgs": [["flags.jpg", "신해혁명"]], "notes": {"도움말": "<p>신해혁명 뒤 권력은 누가 잡았나요? 지방은 누가 다스렸나요? 열강의 간섭은? 사람들의 생각(유교적 질서)은 바뀌었나요?</p>"}, "act": {"type": "reflect", "q": "신해혁명으로 황제 지배는 끝났지만, 중국이 곧바로 민주 공화국이 되지 못한 까닭은 무엇일까요?", "min": 20, "exp": "좋아요! 위안스카이의 독재와 황제 즉위 시도, 군벌의 할거, 열강의 간섭, 그리고 사회에 남은 봉건적 사상 때문이었어요. 그래서 신문화 운동과 5·4 운동이 일어났죠."}}];
+
+/* ======================== 상태 ======================== */
+const S = { name:"", cls:"", num:"", sid:null, submitted:null, cur:-1, score:0, res:{}, readNotes:{}, activeNote:null };
+const $ = s => document.querySelector(s);
+const el = (t, a={}, ...c) => { const n=document.createElement(t); for(const k in a){ if(k==="class") n.className=a[k]; else if(k==="html") n.innerHTML=a[k]; else if(k.startsWith("on")) n.addEventListener(k.slice(2),a[k]); else n.setAttribute(k,a[k]); } c.flat().forEach(x=>{ if(x==null) return; n.append(x.nodeType?x:document.createTextNode(x)); }); return n; };
+const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
+function save(){ try{ localStorage.setItem("dony-hist-"+META.n, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem("dony-hist-"+META.n)||"null"); if(d && d.name){ Object.assign(S,d); return true; } }catch(e){} return false; }
+
+/* ======================== 상단 ======================== */
+function renderTop(){
+  $("#who").textContent = S.name ? (S.cls && S.num ? `${S.cls}반 ${S.num}번 ${S.name}` : S.name) : "-";
+  $("#score").textContent = S.score;
+  $("#prog").textContent = Object.values(S.res).filter(r=>r.done).length;
+  $("#total").textContent = STAGES.length;
+  const road=$("#road"); road.innerHTML="";
+  let lastPart=0;
+  STAGES.forEach((st,i)=>{
+    if(st.part!==lastPart){ road.append(el("button",{class:"part",type:"button",tabindex:"-1","aria-hidden":"true"}, st.part+"교시")); lastPart=st.part; }
+    const r=S.res[st.id];
+    const b=el("button",{type:"button",class:(i===S.cur?"cur ":"")+(r&&r.done?"done":""),"aria-label":`${i+1}단계 ${st.short}`,onclick:()=>{ if(S.name) go(i); }},
+      el("span",{class:"n"}, String(i+1).padStart(2,"0")), st.short);
+    if(i===S.cur) b.setAttribute("aria-current","step");
+    road.append(b);
+  });
+}
+
+/* ======================== 노트 ======================== */
+function renderNotes(){
+  const box=$("#notes"), list=$("#noteList");
+  list.innerHTML="";
+  if(S.cur<0 || S.cur>=STAGES.length){
+    box.innerHTML=`<div class="notes-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5A5E68" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>탐험을 시작하면 각 단계의 수업 설명을<br>이곳에서 볼 수 있어요.</div>`;
+    return;
+  }
+  const st=STAGES[S.cur]; const keys=Object.keys(st.notes);
+  const k=S.activeNote && st.notes[S.activeNote] ? S.activeNote : null;
+  if(!k){
+    box.innerHTML=`<div class="notes-empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5A5E68" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>왼쪽의 <b>키워드</b>나 아래 버튼을 눌러<br>설명을 읽고 문제에 도전해 보세요.</div>`;
+  } else {
+    box.innerHTML=`<h4>${k}</h4>${st.notes[k]}`;
+  }
+  keys.forEach(key=>{
+    list.append(el("button",{type:"button","aria-pressed":String(key===k),onclick:()=>openNote(key)}, key));
+  });
+}
+function openNote(key){
+  S.activeNote=key;
+  const st=STAGES[S.cur];
+  S.readNotes[st.id+"|"+key]=true; save();
+  renderNotes(); renderKw();
+  if(window.innerWidth<1000) $("#notes").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ======================== 화면 ======================== */
+function intro(){
+  S.cur=-1; renderTop(); renderNotes();
+  const stage=$("#stage"); stage.innerHTML="";
+  const mkIn=(id,ph,max,num)=>el("input",Object.assign({id,type:"text",maxlength:String(max),placeholder:ph,autocomplete:"off"},num?{inputmode:"numeric",pattern:"[0-9]*"}:{}));
+  const iCls=mkIn("cl","예) 3",2,true), iNum=mkIn("nu","예) 15",2,true), iNm=mkIn("nm","예) 김동양",20,false);
+  const resume = S.name && Object.keys(S.res).length;
+  const startBtn=el("button",{class:"btn primary",type:"submit"}, resume?"이어서 하기":"탐험 시작");
+  const form=el("form",{onsubmit:e=>{ e.preventDefault();
+      const c=iCls.value.trim(), n=iNum.value.trim(), v=iNm.value.trim();
+      const bad=[[iCls,/^\d{1,2}$/.test(c)],[iNum,/^\d{1,2}$/.test(n)],[iNm,v.length>0]].filter(x=>!x[1]).map(x=>x[0]);
+      [iCls,iNum,iNm].forEach(i=>i.removeAttribute("aria-invalid"));
+      if(bad.length){ bad.forEach(i=>i.setAttribute("aria-invalid","true")); bad[0].focus(); return; }
+      S.cls=String(+c); S.num=String(+n); S.name=v; save(); go(resume?firstUndone():0); }},
+    el("div",{class:"fields3"},
+      el("div",{class:"field"}, el("label",{for:"cl"},"반"), iCls),
+      el("div",{class:"field"}, el("label",{for:"nu"},"번호"), iNum),
+      el("div",{class:"field"}, el("label",{for:"nm"},"이름"), iNm)),
+    el("p",{class:"hint"},"반과 번호는 숫자로, 정확히 입력해야 선생님이 기록을 찾을 수 있어요."),
+    el("div",{class:"row"}, startBtn, resume?el("button",{class:"btn ghost",type:"button",onclick:reset},"처음부터 다시"):null));
+  iCls.value=S.cls||""; iNum.value=S.num||""; iNm.value=S.name||"";
+  stage.append(el("div",{class:"card"},
+    el("div",{class:"hero"},
+      el("div",{},
+        el("span",{class:"era"},META.n+"회차 · 100분"),
+        el("h2",{},META.heroTitle),
+        el("p",{class:"lead"},"총 "+STAGES.length+"단계를 지나며 그림과 사진을 보고, 오른쪽 수업 노트를 읽고, 미션을 해결하세요."),
+        el("ul",{class:"rules"},
+          el("li",{},el("span",{class:"d"},"1"),"키워드를 누르면 오른쪽에 수업 설명이 나와요."),
+          el("li",{},el("span",{class:"d"},"2"),"한 번에 맞히면 100점, 두 번째에 맞히면 50점이에요."),
+          el("li",{},el("span",{class:"d"},"3"),"설명을 모두 읽은 단계는 보너스 20점!"),
+          el("li",{},el("span",{class:"d"},"4"),"그림을 누르면 크게 볼 수 있어요.")),
+        form),
+      el("img",{src:"img/"+META.heroImg,alt:META.heroAlt}))));
+}
+function firstUndone(){ const i=STAGES.findIndex(s=>!(S.res[s.id]&&S.res[s.id].done)); return i<0?STAGES.length:i; }
+function reset(){ S.cur=-1; S.score=0; S.res={}; S.readNotes={}; S.activeNote=null; S.sid=null; S.submitted=null; save(); intro(); }
+
+function go(i){
+  if(i>=STAGES.length){ ending(); return; }
+  S.cur=i; S.activeNote=null; save();
+  renderTop(); renderNotes(); renderStage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderKw(){
+  const box=$("#kw"); if(!box) return;
+  const st=STAGES[S.cur]; box.innerHTML="";
+  box.append(el("span",{class:"lab"},"키워드"));
+  Object.keys(st.notes).forEach(k=>{
+    const read=S.readNotes[st.id+"|"+k];
+    box.append(el("button",{type:"button",class:read?"read":"","aria-pressed":String(S.activeNote===k),onclick:()=>openNote(k)}, k));
+  });
+}
+function renderStage(){
+  const st=STAGES[S.cur]; const stage=$("#stage"); stage.innerHTML="";
+  const card=el("div",{class:"card"});
+  card.append(el("div",{class:"era"}, `${S.cur+1}단계 · ${st.era}`, el("span",{class:"yr"}, st.yr)));
+  card.append(el("h2",{}, st.title));
+  card.append(el("p",{class:"lead"}, st.lead));
+  if(st.imgs.length){
+    const g=el("div",{class:"gallery"+(st.imgs.length===1?" one":"")+(st.exam?" exam":"")});
+    st.imgs.forEach(([src,cap])=>{
+      const img=el("img",{src:"img/"+src,alt:cap,loading:"lazy",tabindex:"0",role:"button","aria-label":cap+" 크게 보기"});
+      const open=()=>lightbox(src,cap);
+      img.addEventListener("click",open); img.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+      g.append(el("figure",{}, img, el("figcaption",{},cap)));
+    });
+    card.append(g);
+  }
+  card.append(el("div",{class:"kw",id:"kw"}));
+  card.append(activity(st));
+  stage.append(card);
+  renderKw();
+}
+
+/* ======================== 활동 ======================== */
+function award(st, correct){
+  const r=S.res[st.id]||(S.res[st.id]={tries:0,done:false,pts:0});
+  r.tries++;
+  if(correct && !r.done){
+    let pts = r.tries===1?100:(r.tries===2?50:20);
+    const keys=Object.keys(st.notes);
+    if(keys.every(k=>S.readNotes[st.id+"|"+k])) pts+=20;
+    r.pts=pts; r.done=true; S.score+=pts;
+  }
+  save(); renderTop();
+  return r;
+}
+function fb(box, ok, msg){ box.className="feedback show "+(ok===true?"ok":ok===false?"no":"info"); box.innerHTML=msg; }
+function nextBtn(){ return el("button",{class:"btn next",type:"button",onclick:()=>go(S.cur+1)}, S.cur+1<STAGES.length?"다음 단계 →":"결과 보기 →"); }
+
+function activity(st){
+  const a=st.act; const wrap=el("div",{class:"act"});
+  const label={mc:"선택",blank:"빈칸",order:"순서",match:"연결",ox:"O X",reflect:"생각"}[a.type];
+  wrap.append(el("div",{class:"act-head"}, el("span",{class:"badge"},"미션 · "+label), el("h3",{}, "미션")));
+  const f=el("div",{class:"feedback",role:"status"});
+  const row=el("div",{class:"row"});
+  const done=S.res[st.id]&&S.res[st.id].done;
+  const finish=(r)=>{ fb(f,true,`정답! <b>+${r.pts}점</b> — ${a.exp}`); row.innerHTML=""; row.append(nextBtn()); };
+  const already=()=>{ fb(f,true,`이미 완료한 미션이에요 (${S.res[st.id].pts}점). ${a.exp}`); row.innerHTML=""; row.append(nextBtn()); };
+
+  if(a.type==="mc"){
+    wrap.append(el("p",{class:"q",html:a.q}));
+    const opts=el("div",{class:"opts"});
+    a.opts.forEach((o,i)=>{
+      const b=el("button",{type:"button",class:"opt",onclick:()=>{
+        if(S.res[st.id]&&S.res[st.id].done) return;
+        if(i===a.ans){ b.classList.add("right"); opts.querySelectorAll("button").forEach(x=>x.disabled=true); finish(award(st,true)); }
+        else { b.classList.add("wrong"); b.disabled=true; award(st,false); fb(f,false,"아쉬워요. 오른쪽 수업 노트의 키워드를 읽고 다시 골라 보세요."); }
+      }}, el("span",{class:"k"},"①②③④⑤"[i]), o);
+      if(done){ b.disabled=true; if(i===a.ans) b.classList.add("right"); }
+      opts.append(b);
+    });
+    wrap.append(opts);
+  }
+  else if(a.type==="blank"){
+    const parts=a.text.split(/\[(\d)\]/); const p=el("p",{class:"blank-text"}); const sels=[];
+    parts.forEach((t,i)=>{
+      if(i%2===0){ p.append(t); return; }
+      const bi=+t; const s=el("select",{"aria-label":`빈칸 ${bi+1}`}); s.append(el("option",{value:""},"( 선택 )"));
+      shuffle(a.blanks[bi].map((v,j)=>[v,j])).forEach(([v,j])=>s.append(el("option",{value:j},v)));
+      if(done){ s.value=a.ans[bi]; s.disabled=true; s.classList.add("right"); }
+      sels[bi]=s; p.append(s);
+    });
+    wrap.append(p);
+    if(!done) row.append(el("button",{class:"btn primary",type:"button",onclick:()=>{
+      if(sels.some(s=>s.value==="")){ fb(f,null,"빈칸을 모두 골라 주세요."); return; }
+      let ok=true; sels.forEach((s,i)=>{ const r=+s.value===a.ans[i]; s.classList.toggle("right",r); s.classList.toggle("wrong",!r); if(!r) ok=false; });
+      if(ok){ sels.forEach(s=>s.disabled=true); finish(award(st,true)); }
+      else { award(st,false); fb(f,false,"빨간 칸을 다시 생각해 보세요. 오른쪽 노트에 힌트가 있어요."); }
+    }},"제출"));
+  }
+  else if(a.type==="match"){
+    wrap.append(el("p",{class:"q",html:a.q}));
+    const right=a.pairs.map(p=>p[1]); const m=el("div",{class:"match"}); const sels=[];
+    a.pairs.forEach((p,i)=>{
+      const s=el("select",{id:`m${i}`}); s.append(el("option",{value:""},"( 선택 )"));
+      shuffle(right.map((v,j)=>[v,j])).forEach(([v,j])=>s.append(el("option",{value:j},v)));
+      if(done){ s.value=i; s.disabled=true; s.classList.add("right"); }
+      sels.push(s); m.append(el("label",{for:`m${i}`}, el("span",{},p[0]), s));
+    });
+    wrap.append(m);
+    if(!done) row.append(el("button",{class:"btn primary",type:"button",onclick:()=>{
+      if(sels.some(s=>s.value==="")){ fb(f,null,"모든 항목을 연결해 주세요."); return; }
+      let ok=true; sels.forEach((s,i)=>{ const r=+s.value===i; s.classList.toggle("right",r); s.classList.toggle("wrong",!r); if(!r) ok=false; });
+      if(ok){ sels.forEach(s=>s.disabled=true); finish(award(st,true)); }
+      else { award(st,false); fb(f,false,"빨간 칸의 연결을 다시 생각해 보세요."); }
+    }},"제출"));
+  }
+  else if(a.type==="ox"){
+    const box=el("div",{class:"ox"}); const picks=a.rows.map(()=>null); const rowsEl=[];
+    a.rows.forEach(([s,v],i)=>{
+      const bo=el("button",{type:"button","aria-pressed":"false","aria-label":`${i+1}번 O`},"O");
+      const bx=el("button",{type:"button","aria-pressed":"false","aria-label":`${i+1}번 X`},"X");
+      const set=val=>{ picks[i]=val; bo.setAttribute("aria-pressed",String(val===true)); bx.setAttribute("aria-pressed",String(val===false)); r.classList.remove("right","wrong"); };
+      bo.onclick=()=>set(true); bx.onclick=()=>set(false);
+      const r=el("div",{class:"ox-row"}, el("span",{class:"s"}, `${i+1}. ${s}`), el("span",{class:"btns"},bo,bx));
+      if(done){ set(v); r.classList.add("right"); bo.disabled=bx.disabled=true; }
+      rowsEl.push([r,bo,bx]); box.append(r);
+    });
+    wrap.append(box);
+    if(!done) row.append(el("button",{class:"btn primary",type:"button",onclick:()=>{
+      if(picks.some(p=>p===null)){ fb(f,null,"모든 문장에 O 또는 X를 골라 주세요."); return; }
+      let ok=true; a.rows.forEach(([s,v],i)=>{ const r=picks[i]===v; rowsEl[i][0].classList.toggle("right",r); rowsEl[i][0].classList.toggle("wrong",!r); if(!r) ok=false; });
+      if(ok){ rowsEl.forEach(([r,bo,bx])=>{bo.disabled=bx.disabled=true;}); finish(award(st,true)); }
+      else { award(st,false); fb(f,false,"빨간 줄을 다시 확인해 보세요."); }
+    }},"제출"));
+  }
+  else if(a.type==="order"){
+    wrap.append(el("p",{class:"q",html:a.q}));
+    const doneBox=el("div",{class:"order-done","aria-label":"내가 고른 순서"}); const pool=el("div",{class:"order-pool"});
+    let seq=[];
+    const draw=()=>{
+      doneBox.innerHTML=""; pool.innerHTML="";
+      seq.forEach((idx,k)=>doneBox.append(el("button",{type:"button",class:"chip","aria-label":`${k+1}번째: ${a.items[idx]} (눌러서 빼기)`,onclick:()=>{ if(S.res[st.id]&&S.res[st.id].done) return; seq.splice(k,1); draw(); }}, el("span",{class:"no"},String(k+1)), a.items[idx])));
+      shuffled.filter(i=>!seq.includes(i)).forEach(idx=>pool.append(el("button",{type:"button",class:"chip",onclick:()=>{ seq.push(idx); draw(); }}, a.items[idx])));
+    };
+    const shuffled=shuffle(a.items.map((_,i)=>i));
+    if(done){ seq=a.items.map((_,i)=>i); }
+    draw();
+    if(done) doneBox.querySelectorAll(".chip").forEach(c=>c.classList.add("right"));
+    wrap.append(doneBox, pool);
+    if(!done) row.append(
+      el("button",{class:"btn primary",type:"button",onclick:()=>{
+        if(seq.length<a.items.length){ fb(f,null,"카드를 모두 순서대로 눌러 주세요."); return; }
+        const chips=doneBox.querySelectorAll(".chip"); let ok=true;
+        seq.forEach((idx,k)=>{ const r=idx===k; chips[k].classList.toggle("right",r); chips[k].classList.toggle("wrong",!r); if(!r) ok=false; });
+        if(ok){ finish(award(st,true)); }
+        else { award(st,false); fb(f,false,"빨간 카드의 위치가 달라요. 카드를 눌러 빼고 다시 배열해 보세요."); }
+      }},"제출"),
+      el("button",{class:"btn ghost",type:"button",onclick:()=>{ seq=[]; draw(); f.className="feedback"; }},"다시 배열"));
+  }
+  else if(a.type==="reflect"){
+    wrap.append(el("p",{class:"q",html:a.q}));
+    const ta=el("textarea",{id:"rf","aria-label":"내 생각",placeholder:"예) 나는 ○○가 더 중앙집권적이라고 생각한다. 왜냐하면 …"});
+    const prev=S.res[st.id]&&S.res[st.id].text; if(prev) ta.value=prev;
+    wrap.append(ta, el("p",{class:"hint"},`${a.min}자 이상 쓰면 제출할 수 있어요.`));
+    if(!done) row.append(el("button",{class:"btn primary",type:"button",onclick:()=>{
+      const v=ta.value.trim(); if(v.length<a.min){ fb(f,null,`조금 더 자세히 써 볼까요? (지금 ${v.length}자)`); return; }
+      const r=award(st,true); r.text=v; save(); ta.disabled=true; finish(r);
+    }},"제출"));
+    else ta.disabled=true;
+  }
+  wrap.append(f, row);
+  if(done){ already(); }
+  return wrap;
+}
+
+/* ======================== 결과 ======================== */
+/* ======================== 결과 전송 (구글 시트) ======================== */
+function newSid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,10); }
+function buildPayload(){
+  const stages=STAGES.map((s,i)=>{ const r=S.res[s.id]; return {name:`${i+1}.${s.short}`, result:r&&r.done?(r.tries===1?"○ 1회":`△ ${r.tries}회`):"✕", pts:r&&r.done?r.pts:0}; });
+  const reflect=STAGES.filter(s=>s.act.type==="reflect").map(s=>(S.res[s.id]&&S.res[s.id].text)||"").filter(Boolean).join("\n\n");
+  return {sid:S.sid, session:META.n, cls:S.cls, num:S.num, name:S.name, score:S.score, stages, reflect};
+}
+async function postResult(){
+  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),25000);
+  try{
+    const res=await fetch(window.DONY_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(buildPayload()),signal:ctrl.signal});
+    const j=await res.json(); if(!j||!j.ok) throw new Error((j&&j.error)||"server");
+    return j;
+  } finally { clearTimeout(t); }
+}
+function showDone(box,row,n){ fb(box,true,`✅ <b>제출 완료</b> — 선생님께 ${n}번째로 제출되었어요.`); row.innerHTML=""; }
+function autoSubmit(box,row){
+  if(!window.DONY_ENDPOINT){ fb(box,null,"전송 주소가 설정되지 않아 자동 제출되지 않았어요. 아래 '결과 복사하기'를 이용해 주세요."); return; }
+  if(!S.sid){ S.sid=newSid(); save(); }
+  if(S.submitted && S.submitted.sid===S.sid){ showDone(box,row,S.submitted.attempt); return; }
+  fb(box,null,"⏳ 결과를 제출하는 중이에요… 창을 닫지 마세요."); row.innerHTML="";
+  postResult().then(j=>{ S.submitted={sid:S.sid,attempt:j.attempt}; save(); showDone(box,row,j.attempt); })
+    .catch(()=>{ fb(box,false,"제출하지 못했어요. 인터넷 연결을 확인하고 '다시 제출'을 눌러 주세요. 계속 안 되면 '결과 복사하기'로 선생님께 보내 주세요.");
+      row.innerHTML=""; row.append(el("button",{class:"btn primary",type:"button",onclick:()=>autoSubmit(box,row)},"다시 제출")); });
+}
+
+function ending(){
+  S.cur=STAGES.length; save(); renderTop(); renderNotes();
+  const max=STAGES.length*120; const pct=Math.round(S.score/max*100);
+  const medal = pct>=85?"금빛 사관":pct>=65?"은빛 사관":pct>=40?"동빛 사관":"견습 사관";
+  const tb=el("table",{class:"result-table"}, el("thead",{}, el("tr",{}, el("th",{},"단계"), el("th",{},"시도"), el("th",{class:"num"},"점수"))));
+  const body=el("tbody");
+  STAGES.forEach((s,i)=>{ const r=S.res[s.id]; body.append(el("tr",{}, el("td",{}, `${i+1}. ${s.short}`), el("td",{}, r?(r.done?`${r.tries}회`:"미완료"):"-"), el("td",{class:"num"}, r&&r.done?String(r.pts):"0"))); });
+  tb.append(body);
+  const summary=`[동양사 탐험 ${META.n}회] ${S.cls}반 ${S.num}번 ${S.name} / 점수 ${S.score}점 (${medal}) / 완료 ${Object.values(S.res).filter(r=>r.done).length}/${STAGES.length}`+(()=>{const r=STAGES.find(s=>s.act.type==="reflect"); return r&&S.res[r.id]&&S.res[r.id].text?` / 생각: ${S.res[r.id].text}`:"";})();
+  const copyMsg=el("span",{class:"hint",role:"status"});
+  const subBox=el("div",{class:"feedback",role:"status"}); const subRow=el("div",{class:"row"});
+  $("#stage").innerHTML="";
+  $("#stage").append(el("div",{class:"card"},
+    el("span",{class:"era"},"탐험 완료"),
+    el("h2",{}, `${S.name}님, 수고했어요!`),
+    el("div",{class:"row"}, el("div",{class:"big"}, `${S.score}점`), el("span",{class:"medal"}, medal)),
+    el("p",{class:"lead",style:"margin-top:10px"}, META.next),
+    tb, subBox, subRow,
+    el("div",{class:"row"},
+      el("button",{class:"btn primary",type:"button",onclick:async()=>{ try{ await navigator.clipboard.writeText(summary); copyMsg.textContent="결과를 복사했어요. 선생님이 안내한 곳에 붙여 넣으세요."; }catch(e){ copyMsg.textContent="복사가 막혀 있어요. 아래 글을 직접 선택해 복사하세요."; } }},"결과 복사하기"),
+      el("button",{class:"btn ghost",type:"button",onclick:()=>go(0)},"처음 단계부터 복습"),
+      el("button",{class:"btn ghost",type:"button",onclick:reset},"다시 도전"),
+      copyMsg),
+    el("p",{class:"hint",style:"margin-top:10px;word-break:break-all"}, summary)));
+  autoSubmit(subBox,subRow);
+}
+
+/* ======================== 라이트박스 ======================== */
+let lastFocus=null;
+function lightbox(src,cap){ lastFocus=document.activeElement; $("#lbImg").src="img/"+src; $("#lbImg").alt=cap; $("#lbCap").textContent=cap; $("#lb").classList.add("show"); $("#lbClose").focus(); }
+function closeLb(){ $("#lb").classList.remove("show"); if(lastFocus) lastFocus.focus(); }
+$("#lbClose").addEventListener("click",closeLb);
+$("#lb").addEventListener("click",e=>{ if(e.target.id==="lb") closeLb(); });
+$("#lb").addEventListener("keydown",e=>{ if(e.key==="Escape") closeLb(); });
+
+/* ======================== 시작 ======================== */
+load(); intro();
+</script>
+</body>
+</html>
